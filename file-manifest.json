@@ -1,13 +1,13 @@
 {
   "schema": "desktopgadget.public-kit.inventory.v1",
-  "version": "1.4.0",
+  "version": "2.1.0",
   "published": false,
   "signatureLocation": "detached",
   "files": [
     {
       "path": "LICENSE.md",
-      "bytes": 2229,
-      "sha256": "1D4265E5985580D44904C3E5FD7099A9C0C4EFC727D46677B1E490B6F8E24CD0"
+      "bytes": 2230,
+      "sha256": "F717863104B29B3EC8A60060203A6775C4ECF4812550BCB2C816520805E17B9B"
     },
     {
       "path": "NOTICE.md",
@@ -16,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3722,
-      "sha256": "AB6AF28002C8BA36B0FCE66DEDECB05132BE3BE12A016F1CF82976DA0F4C70DE"
+      "bytes": 2565,
+      "sha256": "29B9AD1FAB5758819B5CCFFA35DAECA4B6AF813C923EF3B40DDDACA862743B83"
     },
     {
       "path": "Verify-CreatorKit.ps1",
@@ -30,19 +30,24 @@
       "sha256": "5267CFF7339CC7B9E03C2EC7ACEAC99852F7B4F568AB3F0C580A253CE8F7FE34"
     },
     {
+      "path": "docs/en/compatibility.md",
+      "bytes": 1631,
+      "sha256": "01FAD64015A5010D31BEC817C3232AC5A2530BCC95E7935859E8AED6BC7BF8CF"
+    },
+    {
       "path": "docs/en/data-handling-en.md",
       "bytes": 3869,
       "sha256": "40F95506F7BFDDC0EF09CEABD637A1BE304C2FBAF1474C388DD9F827B0C99489"
     },
     {
       "path": "docs/en/getting-started.md",
-      "bytes": 1487,
-      "sha256": "80FC12F8C6AAF479C04A14792BFFE9879D3CF3091E1D357C4F456BF1E154B941"
+      "bytes": 3187,
+      "sha256": "9F06EF21344BF72BCD5411FB3764C0398E092114AA17B30CAB6390E284E9E17D"
     },
     {
       "path": "docs/en/reference.md",
-      "bytes": 3905,
-      "sha256": "7CC394C8173A1B369DA3F9B324CAE67ABED229A2253B122FE91A6F869F36036A"
+      "bytes": 3885,
+      "sha256": "F5FF700974E98920D0EF6DF4513AD7506D55A2CCFD84702D4A6CB856A9DC6245"
     },
     {
       "path": "docs/en/usage-en.md",
@@ -51,18 +56,23 @@
     },
     {
       "path": "docs/en/user-guide.md",
-      "bytes": 6248,
-      "sha256": "55C0C888243857271EB386AE9057FC58F06023D1344722A01615706BD1EE2737"
+      "bytes": 847,
+      "sha256": "FD78A90C95B963F78CCA2EE5A268BB619A633CBBFCE86FFD0467DB13583A57DB"
     },
     {
       "path": "docs/en/verify.md",
-      "bytes": 1250,
-      "sha256": "12ABB4BA95D792DE285533BDAAC457D95D403754D697D38ABBA52AE4327470F3"
+      "bytes": 1376,
+      "sha256": "C398FA4CC42CC96426AF921DD3C9E832BD6E80D784C10D0C2CB2763DDDF0422B"
     },
     {
       "path": "docs/ja/cli.md",
       "bytes": 2539,
       "sha256": "1FC25BC26496B72D0046E384716546BB9DC383107DA7C40A651B57F89F1FDB18"
+    },
+    {
+      "path": "docs/ja/compatibility.md",
+      "bytes": 1876,
+      "sha256": "499A2512D37BDFBC8963103B84240CE5D772DC380993D3F24D19CEDA46CE35A5"
     },
     {
       "path": "docs/ja/data-handling-ja.md",
@@ -71,13 +81,13 @@
     },
     {
       "path": "docs/ja/getting-started.md",
-      "bytes": 1946,
-      "sha256": "861C2116883F8E4643312A56586C58F5C2BCB27D229F7EC6C9B16939E1805919"
+      "bytes": 3899,
+      "sha256": "B473A456CDBC36FA43C9722EFDA31AD4FFADA31AB976CB0D5AFEE692A1F5448A"
     },
     {
       "path": "docs/ja/reference.md",
-      "bytes": 4595,
-      "sha256": "E4DC1C0CE3BD23C654C248746689C1CA87FE2F5841A7C1FBC30735FB8D5AC036"
+      "bytes": 4554,
+      "sha256": "11C6F60091B8909D7DB1253443256E2DE64010BC4E8AF473366A1A8C86CCD017"
     },
     {
       "path": "docs/ja/usage-ja.md",
@@ -86,13 +96,13 @@
     },
     {
       "path": "docs/ja/user-guide.md",
-      "bytes": 7751,
-      "sha256": "6FFB4EA1C3DF358536F252CEFAA8B98F70A0349FE87317631E48B2C49957A1EF"
+      "bytes": 1110,
+      "sha256": "85B3DAE30336DA07C934B243634743058DBEBC5832B0C8AEA30B998648585FE2"
     },
     {
       "path": "docs/ja/verify.md",
-      "bytes": 1457,
-      "sha256": "27EA2B3EF5D0EB54D5AE8BF502D8B0AEDA720BDE6C4D4FCE3F787594302752C1"
+      "bytes": 1574,
+      "sha256": "EB982C51150A9633F90FDE9921F1507674C5E94557A65C37308886C1E9757BD6"
     },
     {
       "path": "samples/README.md",
@@ -251,33 +261,33 @@
     },
     {
       "path": "tools/DesktopGadget.Product.Contracts.dll",
-      "bytes": 59392,
-      "sha256": "FC2AAE67FA9408AC95D55C3AFF93BD61EE238BA9EF554348B8A7511334E5FFDF"
+      "bytes": 58880,
+      "sha256": "63B63D645A1009B8EA79BBB8F446B24C13D8AF8F0F687B438F94863190652B03"
     },
     {
       "path": "tools/DesktopGadget.Product.CreatorCli.deps.json",
       "bytes": 1447,
-      "sha256": "2BE2CBF8D30E5060589A910CF5DD2675AFC17DBDA29A6B6FB262CD9932F2C49A"
+      "sha256": "CB1A150C94CA074223D6FDF337F57A3CEF163B8D7FF89AD7DB4F48A3AB99BEAC"
     },
     {
       "path": "tools/DesktopGadget.Product.CreatorCli.dll",
-      "bytes": 7680,
-      "sha256": "C30B01CB32B90803C9EB4AC51BCFADFFFBABEC1A7327BC2D00A1353B0D6593A2"
+      "bytes": 9216,
+      "sha256": "881181B1FF34F4346852AB7C273FAD612D1B011B06363CD9EBDCA2AB10658158"
     },
     {
       "path": "tools/DesktopGadget.Product.CreatorCli.exe",
       "bytes": 162816,
-      "sha256": "40DB9F7EA6428E24E819FDD8DC42B633B0AA6ED2A139D4A1A97444AC7F5F2FB9"
+      "sha256": "4D72581460F220FB93C953AA765A401C45DFE297E7EB606BC50DF7EDD7C785BF"
     },
     {
       "path": "tools/DesktopGadget.Product.CreatorCli.runtimeconfig.json",
-      "bytes": 342,
-      "sha256": "C230A317A54DD960BCBEB5F347F52E18DC665A26F7EFDA2159FCED9A5AC7E097"
+      "bytes": 343,
+      "sha256": "F700379CD9E9FA4F2F74E29082A700DCEB870AAF135BB514DAC1B770B38FE253"
     },
     {
       "path": "tools/DesktopGadget.Product.Sdk.dll",
-      "bytes": 108544,
-      "sha256": "931A0E6616523DF999795A32229496EF455B05FF090ED00F0685B9329CCCAA02"
+      "bytes": 130048,
+      "sha256": "8BAE8C6178994A10B8E6C71557AD27FF81FBD3B8518617FE628045EF4CCA6CC0"
     }
   ]
 }
