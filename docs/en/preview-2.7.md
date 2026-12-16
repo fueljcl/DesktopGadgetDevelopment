@@ -1,12 +1,12 @@
-# DesktopGadget 2.7 preview for creators — network metrics and programme listings
+# Network metrics and programme listings in DesktopGadget 2.7.0
 
 [日本語](../ja/preview-2.7.md) · [Creator Kit 2.1.0 reference](reference.md) · [Contents](../../README.md)
 
-**As of December 15, 2026, version 2.7 is in development.** DesktopGadget 2.7, Sensor Pack 2.7.0 and Creator Kit 2.7 are unavailable. This preview describes proposed changes since DesktopGadget 2.6.1. Field names and behavior may change.
+DesktopGadget 2.7.0 displays network transfer rates and utilization. It also organizes saved programme data by channel and broadcast day.
 
 ## What this means for your add-on
 
-The published Creator Kit is 2.1.0. The current design keeps the version 1 add-on formats and the C# entry point `public static string Run(string input)`. We expect no changes to existing add-ons for these features. Compatibility with the final 2.7 release has yet to be verified.
+The current Creator Kit is 2.1.0. DesktopGadget 2.7.0 keeps the version 1 add-on formats and the C# entry point `public static string Run(string input)`. These features require no changes to existing add-ons.
 
 The six fields below are display choices for the app's meters and graphs. Putting a field name in your JSON does not give your add-on access to the app's measurements. Plug-in permissions stay the same. File and HTTPS resources still require [a resource declaration and user approval](reference.md).
 
@@ -63,4 +63,4 @@ Choose `service_date` for the broadcast date, `start_time` and `end_time` for th
 
 Network monitoring reads local Windows counters while a relevant gadget is enabled. It generates no measurement traffic. It does not read packet contents, IP addresses, MAC addresses or adapter names. Numeric interface identifiers used to match successive samples stay in memory only.
 
-Network monitoring requires neither Sensor Pack nor administrator privileges. The optional Sensor Pack provides CPU and GPU temperatures and SMART data for supported drives. The 2.7.0 design separates drive polling from temperature updates to reduce delays when drives respond slowly. Installing or updating the sensor service requires Windows administrator privileges.
+Network monitoring requires neither Sensor Pack nor administrator privileges. The optional Sensor Pack provides CPU and GPU temperatures and SMART data for supported drives. Sensor Pack 2.7.0 polls drives separately to reduce delays in temperature updates when a drive responds slowly. Installing or updating the sensor service requires Windows administrator privileges.

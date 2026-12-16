@@ -35,10 +35,10 @@ The examples and SDK also passed against the public libraries in both formal 2.1
 配布ZIPの内容署名の確認手順を上の表から参照できます。同梱ファイルのSHA-256は `file-manifest.json` に記載しています。
 The table above links to instructions for verifying the release ZIP's content signature. The `file-manifest.json` inventory lists the files and their SHA-256 hashes.
 
-## 2.7 開発予告 / 2.7 development preview
+## DesktopGadget 2.7.0 の変更点 / Changes in DesktopGadget 2.7.0
 
-[製作者向けの暫定仕様](docs/ja/preview-2.7.md) で、本体のネットワーク計測、未取得の扱い、センサーパックとの違い、番組表のCSV例を紹介します。2.7 は開発中で、まだ配布していません。上記の署名とファイル一覧は 2.1.0 の ZIP に適用されます。
+[製作者向けガイド](docs/ja/preview-2.7.md) では、ネットワーク計測の6項目、未取得とゼロの区別、センサーパックの役割、番組表の CSV 形式を紹介します。配布中の Creator Kit は 2.1.0 です。上記の署名とファイル一覧は、このキットの ZIP に対応します。
 
-The [draft specification for creators](docs/en/preview-2.7.md) covers built-in network metrics, missing readings, Sensor Pack and a sample CSV for programme listings. Version 2.7 is still in development and unavailable for download. The signature and inventory above cover the 2.1.0 ZIP.
+The [guide for creators](docs/en/preview-2.7.md) explains six network metrics, how to distinguish missing readings from zero, what Sensor Pack provides and how to format programme listings as CSV. The current Creator Kit is 2.1.0. The signature and file inventory above cover its ZIP file.
 
 [公式サイト / Official website](https://desktopgadget.org/) · [Creator Kit公開リポジトリ / Public Creator Kit repository](https://github.com/fueljcl/DesktopGadgetDevelopment) · [キットの利用条件 / Kit terms](LICENSE.md) · [第三者表記 / Notices](NOTICE.md)
