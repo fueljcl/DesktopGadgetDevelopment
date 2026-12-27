@@ -57,3 +57,30 @@ Reuse the last two commands with the same name to reconnect. After rebuilding, c
 
 After reconnecting, query the same ExecutionId instead of replaying RunStart. Even 100% progress is not proof of success. To test reconnection, restart the host during a run. For simultaneous profiles, repeat preparation with another profile name and start the host with both names. Confirm the start count increases only in the selected profile.
 
+## 3. Production template and review request (revision 2)
+
+This prepares for the planned 4.0.1 website edition. DesktopGadget 4.0.0 cannot register custom apps. Public submissions are not open yet. Never replace the DLL in an existing official app.
+
+The [character counter](../../Connect/Creator/Program.cs) works offline. Its text and result stay in the app. Once registration is supported, launch it manually after registration, approve the operation in the host and confirm each run in the app. Automatic launch is excluded.
+
+In the extracted Connect folder, use your verified author GUID, encrypted P-256 PKCS#8 DER author key and initial public key. To export that public key once, run `./Author/DesktopGadget.Connect.Sdk.exe public-key <encrypted-key> <new-public.der>`. Use your own project ID and product name. Skip issue for an existing identity and reuse app.json and the AppID. Stop if any command fails.
+
+```powershell
+$tool = '.\Author\DesktopGadget.Connect.Sdk.exe'
+$history = Join-Path $env:LOCALAPPDATA 'DesktopGadget\Connect\AuthorHistory'
+$author = Read-Host 'Author GUID'
+$key = Read-Host 'Encrypted author key path'
+$public = Read-Host 'Initial public key path'
+$app = & $tool issue $history $author $public example.counter 'My Counter' $key .\Creator\app.json
+if ($LASTEXITCODE) { throw 'Issue failed' }
+dotnet publish .\Creator\ReadingSample.csproj -c Release -o .\Creator\release
+if ($LASTEXITCODE) { throw 'Build failed' }
+& $tool sign $history $author $public $app .\Creator\build.json $key .\release.json
+if ($LASTEXITCODE) { throw 'Sign failed' }
+& $tool request $history $author $public $app .\Creator\build.json .\Runtime\library.json .\request.json
+if ($LASTEXITCODE) { throw 'Request failed' }
+```
+
+Use [build.json](../../Connect/Creator/build.json) for a single win-x64 EXE (ASCII letters, digits, dots, underscores and hyphens, up to 68 characters including extension), the adjacent runtime DLL and one read-only operation with a custom. prefix. Text inputs need fixed choices. Numbers need both bounds. Pause/resume, writes and external transfers are excluded. Bump the version and sign again after changes.
+
+request.json contains only signed issuance and release records. It grants no access. The issuer must independently check author identity and public keys, review the EXE, DLL and operation, and sign Connect/permit.json. Never submit private keys, passwords, author history or local pairing data.

@@ -6,7 +6,7 @@ Terms for the Creator Kit Ver.4.0.0 files.
 | 対象 / Files | 条件 / Terms |
 |---|---|
 | `tools/*`, `Connect/Tool/*`, `Connect/Author/*`, `Connect/Runtime/*` | 下記のSDK利用条件 / SDK terms below |
-| `samples/**`, `Connect/Sample/*`（説明を含む / including instructions） | 各フォルダーのMIT License / MIT License in each folder |
+| `samples/**`, `Connect/Sample/*`, `Connect/Creator/*`（説明を含む / including instructions） | 各フォルダーのMIT License / MIT License in each folder |
 | その他の資料・Schema / Other documents and schema | 閲覧・参照でき、この公式一式を変更せずに再配布できます。改変版の文書やSchemaの配布許諾は含みません。 / You may read and refer to them, and redistribute this complete official kit unchanged. This does not grant permission to distribute modified documents or schema. |
 
 ## 公式SDK・検査ツール / Official SDK and check tool

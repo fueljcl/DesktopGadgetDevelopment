@@ -57,3 +57,30 @@ Start-Process -FilePath $app -ArgumentList $name
 
 再接続後は同じ ExecutionId で結果を照会します。RunStart は自動再送しません。進捗100％だけで成功と判定せず、結果を確認できないときは保留します。ツールを途中で再起動する試験や同一アプリの複数起動は[ひな形の手順](../../Connect/README.md)を参照してください。
 
+## 3. 製品用ひな形と申請資料（改訂2）
+
+4.0.1の公式サイト版での受け入れに向けた準備です。現在の4.0.0本体への登録や一般申請はできません。既存の公式アプリのDLLは差し替えないでください。
+
+[文字数を確認する例](../../Connect/Creator/Program.cs) は未登録でも単独で動作します。文字列や結果は送信しません。連携時はアプリ登録後に通常起動し、本体で操作を個別承認し、実行ごとにアプリでも確認します。自動起動は対象外です。
+
+[作者向け手順](../../Connect/AuthorGuide.md) で作者ID、暗号化した作者鍵、初回公開鍵と履歴の保存先を用意します。次は展開先の Connect フォルダーから実行する新規発行の例です。識別子と製品名は自分のものに変更します。発行済みなら issue は省略し、保存済みの app.json と AppID を使います。各コマンドが失敗したら先に進まないでください。
+
+```powershell
+$tool = '.\Author\DesktopGadget.Connect.Sdk.exe'
+$history = Join-Path $env:LOCALAPPDATA 'DesktopGadget\Connect\AuthorHistory'
+$author = Read-Host 'Author GUID'
+$key = Read-Host 'Encrypted author key path'
+$public = Read-Host 'Initial public key path'
+$app = & $tool issue $history $author $public example.counter 'My Counter' $key .\Creator\app.json
+if ($LASTEXITCODE) { throw 'Issue failed' }
+dotnet publish .\Creator\ReadingSample.csproj -c Release -o .\Creator\release
+if ($LASTEXITCODE) { throw 'Build failed' }
+& $tool sign $history $author $public $app .\Creator\build.json $key .\release.json
+if ($LASTEXITCODE) { throw 'Sign failed' }
+& $tool request $history $author $public $app .\Creator\build.json .\Runtime\library.json .\request.json
+if ($LASTEXITCODE) { throw 'Request failed' }
+```
+
+[build.json](../../Connect/Creator/build.json) には win-x64 の単一EXE（英数字と . _ -、拡張子込み68字以内）、同じ場所の製品DLL、custom. で始まる読み取り専用操作1件を指定します。文字列は固定候補、数値は上下限が必須です。一時停止・再開、データ変更、外部送信は対象外です。ビルド内容を変更したときは版を上げて署名し直します。
+
+request.json は署名済みの発行記録と配布版の情報だけを含みます。これだけで接続できません。作者IDと公開鍵の確認、EXE・DLL・操作の審査、発行者による Connect/permit.json の署名が別途必要です。秘密鍵、パスワード、作者履歴、端末の登録情報は渡さないでください。

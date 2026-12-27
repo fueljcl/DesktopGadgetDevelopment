@@ -40,12 +40,12 @@ $app = & $tool issue $history $author $public shop.sales '店舗集計' $key .\a
   "Version": "1.0.0",
   "Target": "win-x64",
   "Executable": "release/Shop.exe",
-  "EntryAssembly": "release/Shop.dll",
+  "EntryAssembly": null,
   "Library": "release/DesktopGadget.Connect.dll",
-  "LibraryVersion": "4.0.0-dev.1",
+  "LibraryVersion": "4.0.0",
   "Operations": [
     {
-      "OperationId": "sales.aggregate", "Version": 1, "Name": "売上集計",
+      "OperationId": "custom.aggregate", "Version": 1, "Name": "売上集計",
       "Description": "店舗の売上を集計する", "Effect": "ReadOnly",
       "Inputs": [], "SupportsProgress": true, "CanCancel": true,
       "CanPause": false, "CanResume": false
@@ -61,6 +61,14 @@ $app = & $tool issue $history $author $public shop.sales '店舗集計' $key .\a
 ```
 
 配布版には初回の署名済み定義と指定版の署名を含める。ファイル名と SHA-256、版、対象構成、操作定義が対象になる。絶対パスは含めない。同一の版・構成で同じ内容を再出力する場合は元の署名を使う。内容や署名鍵が変わる場合は新しい版を指定する。作者署名は DLL の公式署名を代替しない。接続時には本体が DLL の公式署名と登録済みの実ファイルを独立して照合する。
+
+## 申請資料の作成（改訂2）
+
+```powershell
+& $tool request $history $author $public $app .\build.json .\Runtime\library.json .\request.json
+```
+
+署名済みの単一EXEと外付けDLLの組を使います。許可証は別途必要です。[製品用ひな形と手順](../docs/ja/connect.md) を確認してください。
 
 ## 製品への接続
 

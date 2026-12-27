@@ -1,0 +1,14 @@
+{
+  "Version": "1.0.0",
+  "Target": "win-x64",
+  "Executable": "release/ReadingSample.exe",
+  "EntryAssembly": null,
+  "Library": "release/DesktopGadget.Connect.dll",
+  "LibraryVersion": "4.0.0",
+  "Operations": [{
+    "OperationId": "custom.count", "Version": 1,
+    "Name": "文字数を確認", "Description": "サンプルの入力欄の文字数をアプリ内だけに表示します。",
+    "Effect": "ReadOnly", "Inputs": [], "SupportsProgress": false,
+    "CanCancel": false, "CanPause": false, "CanResume": false
+  }]
+}

@@ -118,6 +118,9 @@
         <member name="M:DesktopGadget.Connect.CompanionPermit.IssueAsync(DesktopGadget.Connect.Identity.AppDefinition,System.Byte[],System.Byte[],System.String,System.String,System.String,System.String,System.Security.Cryptography.ECDsa,System.Threading.CancellationToken)">
             <summary>Sign only a verified release of a supported, single-file companion.</summary>
         </member>
+        <member name="M:DesktopGadget.Connect.CompanionPermit.VerifyCreatorReleaseAsync(DesktopGadget.Connect.Identity.AppDefinition,System.Byte[],System.Byte[],System.String,System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>作者が申請前に署名と実体を照合する。許可証の発行や作者の本人確認は行わない。</summary>
+        </member>
         <member name="M:DesktopGadget.Connect.CompanionPermit.InstallationDirectory(System.String,System.Byte[])">
             <summary>Use a separate default profile per issuer and EXE, preserving the legacy profile.</summary>
         </member>
