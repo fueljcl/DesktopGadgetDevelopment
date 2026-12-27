@@ -1,6 +1,6 @@
 # Short add-on reference
 
-This describes the version-1 add-on formats used by the examples in the kit for 2.1.0.
+This describes the version-1 add-on formats used by the examples in the kit for 4.0.0.
 
 ## Entry and kinds
 

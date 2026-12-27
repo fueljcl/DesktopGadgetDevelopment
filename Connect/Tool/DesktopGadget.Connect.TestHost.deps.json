@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "DesktopGadget.Connect.TestHost/4.0.0": {
+        "dependencies": {
+          "DesktopGadget.Connect": "4.0.0",
+          "DesktopGadget.Connect.Testing": "4.0.0"
+        },
+        "runtime": {
+          "DesktopGadget.Connect.TestHost.dll": {}
+        }
+      },
+      "DesktopGadget.Connect/4.0.0": {
+        "runtime": {
+          "DesktopGadget.Connect.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "DesktopGadget.Connect.Testing/4.0.0": {
+        "dependencies": {
+          "DesktopGadget.Connect": "4.0.0"
+        },
+        "runtime": {
+          "DesktopGadget.Connect.Testing.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DesktopGadget.Connect.TestHost/4.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DesktopGadget.Connect/4.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DesktopGadget.Connect.Testing/4.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

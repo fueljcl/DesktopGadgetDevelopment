@@ -1,12 +1,12 @@
 # DesktopGadget 2.7.0 のネットワーク計測と番組表
 
-[English](../en/preview-2.7.md) · [Creator Kit 2.1.0 の仕様](reference.md) · [目次](../../README.md)
+[English](../en/preview-2.7.md) · [Creator Kit 4.0.0 の仕様](reference.md) · [目次](../../README.md)
 
 DesktopGadget 2.7.0 では、ネットワークの送受信速度と使用率を表示できます。取得済みの番組データは、放送日ごとに局別の番組表で確認できます。
 
 ## 作品を作る方へ
 
-公開中の Creator Kit は 2.1.0 です。DesktopGadget 2.7.0 でも、作品のデータ形式は第1版、C# の入口は `public static string Run(string input)` です。既存の作品をこの機能のために書き換える必要はありません。
+公開中の Creator Kit は 4.0.0 です。DesktopGadget 2.7.0 でも、作品のデータ形式は第1版、C# の入口は `public static string Run(string input)` です。既存の作品をこの機能のために書き換える必要はありません。
 
 次の6項目は本体のメーターやグラフで選ぶ値です。項目名を作品の JSON に書いても、本体の測定値は渡されません。プラグインの権限は増えません。ファイルや HTTPS のデータを使う場合は、引き続き [リソースの宣言と利用者の許可](reference.md) が必要です。
 

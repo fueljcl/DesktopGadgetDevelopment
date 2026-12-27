@@ -2,7 +2,7 @@
 
 ## Edit the drawing sample
 
-1. Open the DesktopGadget 2.1.0 management window.
+1. Open the DesktopGadget 4.0.0 management window.
 2. Open **For creators**. **Start creating** in **Displays** or **Add-ons** also opens this tab.
 3. Under **Try a sample**, select **Edit a sample** and change a shape's color or position. Apply your edits to return to the add-on data preview.
 

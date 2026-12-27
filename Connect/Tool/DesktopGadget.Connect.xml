@@ -1,0 +1,1037 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DesktopGadget.Connect</name>
+    </assembly>
+    <members>
+        <member name="T:DesktopGadget.Connect.Identity.AppEvent">
+            <summary>連携アプリの署名用途。発行と配布は独立した記録です。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Identity.AppEvent.Issue">
+            <summary>初回発行。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Identity.AppEvent.Rename">
+            <summary>製品名の変更。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Identity.AppEvent.Release">
+            <summary>配布版への署名。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Identity.AppEvent.Rotate">
+            <summary>新旧の作者鍵で確認した鍵変更。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Identity.AppEvent.Retire">
+            <summary>発行履歴上の廃止。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Identity.AppFile">
+            <summary>配布ファイルの名前と SHA-256。保存先のパスは含みません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppFile.#ctor(System.String,System.String)">
+            <summary>配布ファイルの名前と SHA-256。保存先のパスは含みません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Identity.AppBuild">
+            <summary>配布版で固定した構成。署名対象の操作定義は実行許可を与えません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppBuild.#ctor(System.String,System.String,DesktopGadget.Connect.Identity.AppFile,DesktopGadget.Connect.Identity.AppFile,DesktopGadget.Connect.Identity.AppFile,System.String,System.Collections.Immutable.ImmutableArray{DesktopGadget.Connect.Protocol.OperationDefinition})">
+            <summary>配布版で固定した構成。署名対象の操作定義は実行許可を与えません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Identity.AppRecord">
+            <summary>作者と製品ごとに記録する一件の変更。Project はパスではなく固定のプロジェクト識別子です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppRecord.#ctor(System.Int32,DesktopGadget.Connect.Identity.AppEvent,System.Guid,System.Guid,System.String,System.String,System.DateTimeOffset,System.String,System.Int32,System.String,System.String,DesktopGadget.Connect.Identity.AppBuild,System.String)">
+            <summary>作者と製品ごとに記録する一件の変更。Project はパスではなく固定のプロジェクト識別子です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppRecord.SigningBytes">
+            <summary>作者署名の対象を通信版と用途ごとに構成します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Identity.SignedAppRecord">
+            <summary>署名済みの発行・変更記録。鍵変更だけに新しい鍵の確認署名を付けます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.SignedAppRecord.#ctor(DesktopGadget.Connect.Identity.AppRecord,System.String,System.String)">
+            <summary>署名済みの発行・変更記録。鍵変更だけに新しい鍵の確認署名を付けます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.SignedAppRecord.Hash">
+            <summary>履歴の連結と配布版からの初回記録の参照に使う値です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.SignedAppRecord.Fingerprint(System.Security.Cryptography.ECDsa)">
+            <summary>既存 SDK と同じ P-256 公開鍵の指紋を返します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.SignedAppRecord.Verify(System.Guid,System.Byte[])">
+            <summary>別途確認した作者 ID と公開鍵で署名を検証します。実行権限は付与しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Identity.AppDefinition">
+            <summary>プロジェクト用の署名済み初回記録と、指定した配布版の署名だけを含む定義です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppDefinition.#ctor(DesktopGadget.Connect.Identity.SignedAppRecord,DesktopGadget.Connect.Identity.SignedAppRecord)">
+            <summary>プロジェクト用の署名済み初回記録と、指定した配布版の署名だけを含む定義です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppDefinition.Decode(System.ReadOnlySpan{System.Byte})">
+            <summary>SDK の定義を読み取ります。読取りだけでは署名・信頼・実行許可を確認しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Identity.AppDefinition.Verify(System.Guid,System.Guid,System.Byte[],System.Byte[])">
+            <summary>
+            信頼済みの作者 ID、AppID、発行時と現在の公開鍵を照合します。配布版の有無、ファイルとの
+            一致、接続資格は別に確認します。鍵の変更をこの定義から自動承認しません。
+            </summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.CompanionCatalog">
+            <summary>製品版の本人確認付き操作。入力からパスや起動コマンドを受け取らない。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionCatalog.HostSigningBytesAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>公式の本体署名用データ。鍵は発行環境だけで扱う。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionCatalog.LibrarySigningBytesAsync(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>公式の連携 DLL 署名用データ。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionCatalog.Operation(System.String)">
+            <summary>SDK 発行時の固定プロジェクト識別子に対応する定義。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.CompanionConnection">
+            <summary>登録票と署名を検証した製品用コンパニオン。手動操作と同じ排他を使用する。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionConnection.OpenAsync(System.String,System.String,System.Guid,System.Security.Cryptography.X509Certificates.X509Certificate2,DesktopGadget.Connect.CompanionGate,System.Func{DesktopGadget.Connect.Protocol.OperationCall,System.Boolean},System.Func{DesktopGadget.Connect.Protocol.OperationCall,System.Threading.CancellationToken,System.Threading.Tasks.Task{System.Boolean}},System.Func{DesktopGadget.Connect.Protocol.OperationCall,System.Func{System.Int32,System.Threading.Tasks.Task},System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
+            <summary>署名済み登録票のあるプロフィールを開く。証明書は呼び出し元が接続終了まで保持する。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionConnection.CancelCurrent">
+            <summary>停止可能な連携操作だけを停止する。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionConnection.DisposeAsync">
+            <inheritdoc/>
+        </member>
+        <member name="T:DesktopGadget.Connect.CompanionGate">
+            <summary>アプリ内の手動・連携開始で共有する。使用中は即座に拒否し、待ち行列には積まない。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionGate.#ctor(System.Func{System.IDisposable})">
+            <summary>同じ作業領域を複数のプロセスが使う場合、非待機の排他取得を追加できる。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.CompanionGate.IsBusy">
+            <summary>手動操作または連携操作を実行中。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionGate.TryEnter">
+            <summary>手動開始の直前に呼び、後処理が終わるまで返されたハンドルを保持する。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.CompanionPermit">
+            <summary>Portable authorization for one signed companion release. No installation or user credentials.</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionPermit.#ctor(System.Byte[],System.String)">
+            <summary>Portable authorization for one signed companion release. No installation or user credentials.</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionPermit.IssueAsync(DesktopGadget.Connect.Identity.AppDefinition,System.Byte[],System.Byte[],System.String,System.String,System.String,System.String,System.Security.Cryptography.ECDsa,System.Threading.CancellationToken)">
+            <summary>Sign only a verified release of a supported, single-file companion.</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.CompanionPermit.InstallationDirectory(System.String,System.Byte[])">
+            <summary>Use a separate default profile per issuer and EXE, preserving the legacy profile.</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Connect">
+            <summary>連携アプリから利用する DesktopGadget の公開 API。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Connect.CreateProfileId">
+            <summary>新しいプロフィール用の ID を、接続やファイル操作を行わずに発行します。</summary>
+            <returns>空でない新しい GUID。認証や操作許可には使用できません。</returns>
+            <remarks>
+            アプリはプロフィール作成時に一度だけ呼び出し、設定と一緒に保存してください。
+            再起動時は保存済みの ID を使い、読込みに失敗しても自動で再発行しないでください。
+            </remarks>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectClient">
+            <summary>一つのプロフィールと起動個体について、接続の探索・休止・復帰を管理します。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectClient.InstanceId">
+            <summary>同じ管理インスタンスの再接続では変化しない起動個体 ID。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectClient.State">
+            <summary>現在の接続状態。状態通知の遅延時も最新値を参照できます。</summary>
+        </member>
+        <member name="E:DesktopGadget.Connect.ConnectClient.ConnectionStateChanged">
+            <summary>状態変更を通信処理の外で通知します。通知先の例外は接続に影響しません。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectClient.Current">
+            <summary>利用可能な接続。古い参照を保持しても再接続先へ要求を転送しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.RequestAsync``1(System.Guid,DesktopGadget.Connect.Protocol.IRequest{``0},System.Threading.CancellationToken,System.Nullable{System.TimeSpan})">
+            <summary>選択時の接続にだけ依頼します。未接続や接続の交代時は未送信で返します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.ReportAsync(System.Guid,DesktopGadget.Connect.Protocol.IReport,System.Threading.CancellationToken)">
+            <summary>指定した接続でだけ報告します。再接続までの蓄積や再送は行いません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.StartAsync(System.Threading.CancellationToken)">
+            <summary>休止設定を復元して探索を開始します。相手の起動や接続完了は待ちません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.ResumeAsync(System.Threading.CancellationToken)">
+            <summary>手動休止を解除、または保留の原因を修正した後に同じ相手を再確認します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.DisconnectAsync(System.Threading.CancellationToken)">
+            <summary>接続を切り離して自動復帰を休止します。再開するまで次回の起動でも維持します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectClient.DisposeAsync">
+            <summary>アプリ終了時に使用します。利用者の休止設定は変更しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectHost">
+            <summary>接続先に求める役割。テストと本体の許可は別々に扱います。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectHost.SdkTestHost">
+            <summary>SDK のテストツール。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectHost.ProductHost">
+            <summary>DesktopGadget 本体。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectionPhase">
+            <summary>プロフィール一つの接続状態。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Inactive">
+            <summary>初期化前。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Waiting">
+            <summary>接続先の探索、接続確認または再試行待ち。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Connected">
+            <summary>相手との接続と機能の確認が完了しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Paused">
+            <summary>利用者が自動接続を止めています。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Blocked">
+            <summary>確認に失敗しました。原因を解消して再開するまで試行しません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionPhase.Closed">
+            <summary>管理を終了しました。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectionBlock">
+            <summary>自動接続を保留した理由。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.UnverifiedHost">
+            <summary>接続先の照合失敗または役割不一致。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.HandshakeTimeout">
+            <summary>相手との接続確認が期限内に終わりませんでした。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.Denied">
+            <summary>接続先が拒否しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.InvalidProtocol">
+            <summary>対応版、識別子、通信内容などの不一致。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.SetupRejected">
+            <summary>初期の機能・購読の確認が拒否されました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.HandlerError">
+            <summary>アプリの受信処理で例外が発生しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.PauseStorage">
+            <summary>休止設定を保存または復元できませんでした。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ConnectionBlock.TrustLost">
+            <summary>信頼の失効または保護された通信の検査失敗。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectionState">
+            <summary>接続状態のスナップショット。機能と購読は接続ごとに取得し直します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectionState.#ctor(DesktopGadget.Connect.ConnectionPhase,System.Nullable{DesktopGadget.Connect.ConnectHost},System.Nullable{System.Guid},System.Nullable{DesktopGadget.Connect.ConnectionBlock},System.Nullable{DesktopGadget.Connect.SessionEnd},DesktopGadget.Connect.Protocol.Capabilities,DesktopGadget.Connect.Protocol.Subscription,DesktopGadget.Connect.PeerHealth)">
+            <summary>接続状態のスナップショット。機能と購読は接続ごとに取得し直します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ConnectSession">
+            <summary>
+            一つの接続の送受信と応答待機を管理します。切断後に同じインスタンスを再利用しません。
+            認証済みの接続ごとに、要求と報告の許可を再確認します。
+            </summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectSession.ConnectionId">
+            <summary>この接続専用の ID。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectSession.Completion">
+            <summary>通信が終了すると一度だけ完了します。業務処理の終了は待ちません。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectSession.PendingCount">
+            <summary>未送信を含む、現在の応答待機件数。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.CanContinue(DesktopGadget.Connect.Protocol.ProtocolMessage)">
+            <summary>
+            受信処理内で利用者の確認や待ち行列を経た後、元の要求を実行する直前に再検査します。
+            受信済みの依頼の再確認専用です。新たな実行権を発行しません。
+            </summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.DisposeAsync">
+            <summary>再送せず全待機を解放し、通信ループを終了します。業務の中止指示は送信しません。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ConnectSession.Health">
+            <summary>現在の確認結果。終了後も最後の状態を参照できます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.WaitForHealthChangeAsync(DesktopGadget.Connect.PeerHealth,System.Threading.CancellationToken)">
+            <summary>前回の取得以降の更新を待ちます。通知が遅れても最新の状態から再開できます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.RecheckAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>本体側で現在の異常をもう一度確認します。新たな業務依頼は送りません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.ConfirmDetachAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>利用者の選択後、同じ接続で同じ異常が続く場合だけ通信を切り離します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.RequestAsync``1(DesktopGadget.Connect.Protocol.IRequest{``0},System.Threading.CancellationToken,System.Nullable{System.TimeSpan})">
+            <summary>
+            要求を送り、対応する一つの応答を待ちます。期限には送信待ちも含みます。
+            待機を取り消しても実行は停止しません。中止の依頼には RunCancel を使用します。
+            </summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ConnectSession.ReportAsync(DesktopGadget.Connect.Protocol.IReport,System.Threading.CancellationToken)">
+            <summary>報告の書込み完了まで待ちます。相手の記録完了は保証しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ExchangeStatus">
+            <summary>一つの通信待機が終了した理由。業務処理の成否は実行報告で確認します。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Replied">
+            <summary>対応する通常応答を受信しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Rejected">
+            <summary>対応する拒否応答を受信しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.ReportWritten">
+            <summary>報告を書き込みました。相手の記録完了は未確認です。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Cancelled">
+            <summary>呼出し側が通信待ちを取り消しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.TimedOut">
+            <summary>送信待ちまたは応答待ちの期限を超えました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Disconnected">
+            <summary>接続を使用できません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Busy">
+            <summary>待機件数または送信待ちの上限に達しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Superseded">
+            <summary>送信待ちの進捗を新しい報告にまとめました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.TooLarge">
+            <summary>一通の送信サイズ上限を超えました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.ExchangeStatus.Denied">
+            <summary>送信する許可がないか、送信前に撤回されました。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ExchangeResult">
+            <summary>要求または報告の送信結果。待機の取消しは業務の中止依頼になりません。</summary>
+            <param name="Status">通信待機の終了理由。</param>
+            <param name="RequestId">要求の ID。報告や接続前の拒否は null。</param>
+            <param name="MayHaveReachedPeer">書込み開始後は true。未確認の操作を自動再送しないでください。</param>
+            <param name="Response">通常応答または拒否応答。応答を受け取っていない場合は null。</param>
+        </member>
+        <member name="M:DesktopGadget.Connect.ExchangeResult.#ctor(DesktopGadget.Connect.ExchangeStatus,System.Nullable{System.Guid},System.Boolean,DesktopGadget.Connect.Protocol.IResponse)">
+            <summary>要求または報告の送信結果。待機の取消しは業務の中止依頼になりません。</summary>
+            <param name="Status">通信待機の終了理由。</param>
+            <param name="RequestId">要求の ID。報告や接続前の拒否は null。</param>
+            <param name="MayHaveReachedPeer">書込み開始後は true。未確認の操作を自動再送しないでください。</param>
+            <param name="Response">通常応答または拒否応答。応答を受け取っていない場合は null。</param>
+        </member>
+        <member name="P:DesktopGadget.Connect.ExchangeResult.Status">
+            <summary>通信待機の終了理由。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ExchangeResult.RequestId">
+            <summary>要求の ID。報告や接続前の拒否は null。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ExchangeResult.MayHaveReachedPeer">
+            <summary>書込み開始後は true。未確認の操作を自動再送しないでください。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.ExchangeResult.Response">
+            <summary>通常応答または拒否応答。応答を受け取っていない場合は null。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.SessionEnd">
+            <summary>接続単位の終了理由。個々の業務の成否は示しません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.LocalClose">
+            <summary>この側が終了しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.PeerClosed">
+            <summary>相手が通信を閉じました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.TransportError">
+            <summary>通信路の読み書きに失敗しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.ReadTimeout">
+            <summary>一通の受信開始後に期限を超えました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.WriteTimeout">
+            <summary>書込みが期限を超えました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.InvalidMessage">
+            <summary>通信版、方向、接続、形式のいずれかが不正です。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.Overloaded">
+            <summary>応答や必須の報告を保持できなくなりました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.HandlerError">
+            <summary>受信側の処理が失敗し、結果を確定できません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.PeerUnresponsive">
+            <summary>DLL が本体の応答を再確認できず、通信を切り離しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.UserDetached">
+            <summary>本体で利用者が確認し、該当する接続を切り離しました。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.SessionEnd.TrustLost">
+            <summary>相手の信頼が失効したか、通信の検査に失敗しました。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.IMessageBody">
+            <summary>契約一覧に登録された本文だけが送受信の対象になります。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.IRequest`1">
+            <summary>通常の応答型を指定した要求。すべての要求は拒否される場合もあります。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.IResponse">
+            <summary>元の要求に対する応答。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.IReport">
+            <summary>返信を求めない報告。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ReasonCode">
+            <summary>相手に返せる理由。例外の詳細や業務上の値を送りません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Denied">
+            <summary>許可なし</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Unavailable">
+            <summary>利用不可</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Unsupported">
+            <summary>未対応</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.InvalidInput">
+            <summary>入力不備</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Busy">
+            <summary>受付待ち</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.StateChanged">
+            <summary>状態変化</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Pending">
+            <summary>未完了</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.NoRecord">
+            <summary>記録なし</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Expired">
+            <summary>期限切れ</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.AlreadyFinished">
+            <summary>既に終了</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Cancelled">
+            <summary>取消し</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.ApplicationStopped">
+            <summary>アプリ側で停止</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ReasonCode.Failed">
+            <summary>処理失敗</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Rejected">
+            <summary>要求が拒否された理由。受け付けた処理の失敗とは区別します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Rejected.#ctor(DesktopGadget.Connect.Protocol.ReasonCode)">
+            <summary>要求が拒否された理由。受け付けた処理の失敗とは区別します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Accepted">
+            <summary>依頼の受理。業務の完了や停止の確定を意味しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ConnectionCheck">
+            <summary>通信経路の応答確認。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ConnectionAlive">
+            <summary>通信処理が応答しました。画面の応答可否は別に照会します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ConnectionClosing">
+            <summary>接続を終了する予定です。実行の成否は含みません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.CapabilityKind">
+            <summary>公開機能の分類。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.CapabilityKind.Request">
+            <summary>要求</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.CapabilityKind.Operation">
+            <summary>アプリの業務操作</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.CapabilityKind.State">
+            <summary>状態項目</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.CapabilityKind.Report">
+            <summary>報告</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.CapabilityList">
+            <summary>今回の相手に公開できる機能だけを列挙します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Capability">
+            <summary>個別機能の版と現在の利用可否。実行許可を付与する効力はありません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Capability.#ctor(DesktopGadget.Connect.Protocol.CapabilityKind,System.String,System.Int32,System.Boolean)">
+            <summary>個別機能の版と現在の利用可否。実行許可を付与する効力はありません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Capabilities">
+            <summary>接続相手に公開した機能の一覧。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Capabilities.#ctor(System.Collections.Immutable.ImmutableArray{DesktopGadget.Connect.Protocol.Capability})">
+            <summary>接続相手に公開した機能の一覧。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.CapabilityChanged">
+            <summary>定義・許可の変更に伴う一覧の再取得通知。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateValue">
+            <summary>公開できる制御状態。任意の文字列や業務上の数値は含みません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Unknown">
+            <summary>不明</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Unavailable">
+            <summary>取得不可</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Ready">
+            <summary>準備完了</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Busy">
+            <summary>処理中</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Paused">
+            <summary>一時停止</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Completed">
+            <summary>完了</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Failed">
+            <summary>失敗</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.StateValue.Disabled">
+            <summary>無効</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateSample">
+            <summary>公開状態の観測値。更新番号は項目ごとに照会と購読で共用します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateSample.#ctor(System.String,DesktopGadget.Connect.Protocol.StateValue,System.Int64,System.Nullable{System.DateTimeOffset})">
+            <summary>公開状態の観測値。更新番号は項目ごとに照会と購読で共用します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateGet">
+            <summary>公開項目の現在値を問い合わせます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateGet.#ctor(System.String)">
+            <summary>公開項目の現在値を問い合わせます。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateSnapshot">
+            <summary>指定した項目の現在値。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateSnapshot.#ctor(DesktopGadget.Connect.Protocol.StateSample)">
+            <summary>指定した項目の現在値。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateSubscribe">
+            <summary>接続が有効な間の購読を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateSubscribe.#ctor(System.Collections.Immutable.ImmutableArray{System.String})">
+            <summary>接続が有効な間の購読を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Subscription">
+            <summary>受理した項目の初期値。要求された項目の一部だけを含む場合があります。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Subscription.#ctor(System.Guid,System.Collections.Immutable.ImmutableArray{DesktopGadget.Connect.Protocol.StateSample})">
+            <summary>受理した項目の初期値。要求された項目の一部だけを含む場合があります。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateUnsubscribe">
+            <summary>指定した購読だけを終了します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateUnsubscribe.#ctor(System.Guid)">
+            <summary>指定した購読だけを終了します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Unsubscribed">
+            <summary>購読の解除結果。既に終了していても再開しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Unsubscribed.#ctor(System.Boolean)">
+            <summary>購読の解除結果。既に終了していても再開しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.StateChanged">
+            <summary>購読中の状態変化。実行結果や後続処理の指示には使いません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.StateChanged.#ctor(System.Guid,DesktopGadget.Connect.Protocol.StateSample)">
+            <summary>購読中の状態変化。実行結果や後続処理の指示には使いません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Direction">
+            <summary>送信方向。テストツールは本体側の役割を担います。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.Direction.HostToApplication">
+            <summary>本体からアプリ</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.Direction.ApplicationToHost">
+            <summary>アプリから本体</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.MessageKind">
+            <summary>通信上の区分。通常応答と拒否応答はどちらも元の要求に対応します。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.MessageKind.Request">
+            <summary>要求</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.MessageKind.Response">
+            <summary>通常応答</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.MessageKind.Rejection">
+            <summary>拒否応答</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.MessageKind.Report">
+            <summary>報告</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.MessageDefinition">
+            <summary>固定の通信契約。送信方向の null は双方向、応答型の null は報告を表します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.MessageDefinition.#ctor(System.String,System.Type,System.Type,System.Nullable{DesktopGadget.Connect.Protocol.Direction},System.Boolean)">
+            <summary>固定の通信契約。送信方向の null は双方向、応答型の null は報告を表します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.MessageCatalog">
+            <summary>通信版1の要求と報告。掲載の有無だけで利用は許可されません。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.MessageCatalog.Definitions">
+            <summary>要求、対応する通常応答、報告の組合せ。拒否応答は全要求に共通です。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeKind">
+            <summary>通知の分類。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeKind.Information">
+            <summary>お知らせ</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeKind.Warning">
+            <summary>注意</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeKind.Error">
+            <summary>エラー</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeState">
+            <summary>通知の表示状態。既読や利用者の同意を示しません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Unknown">
+            <summary>不明</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Accepted">
+            <summary>受付済み</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Displayed">
+            <summary>表示済み</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Suppressed">
+            <summary>抑制</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Withdrawn">
+            <summary>取下げ済み</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.NoticeState.Expired">
+            <summary>期限切れ</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Notice">
+            <summary>短いプレーンテキストの通知。送信元は受信側で付けます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Notice.#ctor(System.Guid,DesktopGadget.Connect.Protocol.NoticeKind,System.String,System.String)">
+            <summary>短いプレーンテキストの通知。送信元は受信側で付けます。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeShow">
+            <summary>自分の通知の表示を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.NoticeShow.#ctor(DesktopGadget.Connect.Protocol.Notice)">
+            <summary>自分の通知の表示を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeStatus">
+            <summary>自分が依頼した通知の状態を照会します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.NoticeStatus.#ctor(System.Guid)">
+            <summary>自分が依頼した通知の状態を照会します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeSnapshot">
+            <summary>対象通知の状態と、その時点で可能な操作。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.NoticeSnapshot.#ctor(System.Guid,DesktopGadget.Connect.Protocol.NoticeState,System.Boolean,System.Boolean)">
+            <summary>対象通知の状態と、その時点で可能な操作。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeUpdate">
+            <summary>自分の未表示の通知を更新します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.NoticeUpdate.#ctor(DesktopGadget.Connect.Protocol.Notice)">
+            <summary>自分の未表示の通知を更新します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.NoticeWithdraw">
+            <summary>自分の未表示の通知を取り下げます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.NoticeWithdraw.#ctor(System.Guid)">
+            <summary>自分の未表示の通知を取り下げます。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.SpeechRequest">
+            <summary>利用権と設定が有効な場合に自分の通知の読み上げを依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.SpeechRequest.#ctor(System.Guid)">
+            <summary>利用権と設定が有効な場合に自分の通知の読み上げを依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.AvatarReport">
+            <summary>使用中のアバターに自分の通知の表示を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.AvatarReport.#ctor(System.Guid)">
+            <summary>使用中のアバターに自分の通知の表示を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.PromptAsk">
+            <summary>実行に登録した質問を指定します。自由入力や秘密情報を要求できません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.PromptAsk.#ctor(System.Guid,System.String,System.Collections.Immutable.ImmutableArray{System.String})">
+            <summary>実行に登録した質問を指定します。自由入力や秘密情報を要求できません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.PromptStatus">
+            <summary>質問の終了理由。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.PromptStatus.Answered">
+            <summary>回答済み</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.PromptStatus.Cancelled">
+            <summary>取消し</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.PromptStatus.Expired">
+            <summary>期限切れ</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.PromptAnswer">
+            <summary>回答時だけ選択肢 ID を一つ返します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.PromptAnswer.#ctor(DesktopGadget.Connect.Protocol.PromptStatus,System.String)">
+            <summary>回答時だけ選択肢 ID を一つ返します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.InputKind">
+            <summary>操作条件の型。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.InputKind.Date">
+            <summary>対象日</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.InputKind.Number">
+            <summary>数値</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.InputKind.Boolean">
+            <summary>真偽値</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.InputKind.Text">
+            <summary>短い文字列</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationEffect">
+            <summary>操作の影響。変更は登録済みの対象と操作を限定し、アプリ側で毎回確認します。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.OperationEffect.Unknown">
+            <summary>未確認</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.OperationEffect.ReadOnly">
+            <summary>ローカル読取専用</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.OperationEffect.ChangesData">
+            <summary>データ変更</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.OperationEffect.ExternalTransfer">
+            <summary>外部送信</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.InputDefinition">
+            <summary>入力項目の定義。固定候補は文字列用、上下限と単位は数値用です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.InputDefinition.#ctor(System.String,DesktopGadget.Connect.Protocol.InputKind,System.Boolean,System.String,System.Collections.Immutable.ImmutableArray{System.String},System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.String)">
+            <summary>入力項目の定義。固定候補は文字列用、上下限と単位は数値用です。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Argument">
+            <summary>一つの入力条件。定義の型に対応する値を一つだけ指定します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.Argument.#ctor(System.String,System.Nullable{System.DateOnly},System.Nullable{System.Decimal},System.Nullable{System.Boolean},System.String)">
+            <summary>一つの入力条件。定義の型に対応する値を一つだけ指定します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationCall">
+            <summary>版と入力を確定した操作。対象プロフィールは接続で決まります。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationCall.#ctor(System.String,System.Int32,System.Collections.Immutable.ImmutableArray{DesktopGadget.Connect.Protocol.Argument})">
+            <summary>版と入力を確定した操作。対象プロフィールは接続で決まります。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationDescribe">
+            <summary>指定した操作の定義を問い合わせます。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationDescribe.#ctor(System.String)">
+            <summary>指定した操作の定義を問い合わせます。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationDefinition">
+            <summary>操作の定義と対応機能。表示用の説明を実行命令に変換しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationDefinition.#ctor(System.String,System.Int32,System.String,System.String,DesktopGadget.Connect.Protocol.OperationEffect,System.Collections.Immutable.ImmutableArray{DesktopGadget.Connect.Protocol.InputDefinition},System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>操作の定義と対応機能。表示用の説明を実行命令に変換しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationDefinition.Accepts(DesktopGadget.Connect.Protocol.OperationCall)">
+            <summary>操作 ID・版・入力の整合性を検査します。権限や実行可否は別途確認してください。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationCheck">
+            <summary>指定した条件での受付可否を確認します。予約も業務開始も行いません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationCheck.#ctor(DesktopGadget.Connect.Protocol.OperationCall)">
+            <summary>指定した条件での受付可否を確認します。予約も業務開始も行いません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.OperationReady">
+            <summary>確認時点で受付可能です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.OperationReady.ExecutionId(System.Guid,System.Guid)">
+            <summary>受付確認を行った双方が同じ接続・要求から一回分の実行 ID を得ます。権限は別途照合します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunState">
+            <summary>一回の実行の状態。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Accepted">
+            <summary>受付済み</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Running">
+            <summary>実行中</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.WaitingForAnswer">
+            <summary>回答待ち</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Paused">
+            <summary>一時停止中</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Cancelling">
+            <summary>中止処理中</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Succeeded">
+            <summary>成功</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Failed">
+            <summary>失敗</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.Stopped">
+            <summary>停止確定</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.RunState.OutcomeUnknown">
+            <summary>結果不明</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.Outcome">
+            <summary>確定した結果だけを表します。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.Outcome.Succeeded">
+            <summary>成功</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.Outcome.Failed">
+            <summary>失敗</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.Outcome.Stopped">
+            <summary>停止確定</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunStart">
+            <summary>本体が発行した実行 ID で一度の処理を依頼します。要求 ID とは独立です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunStart.#ctor(System.Guid,DesktopGadget.Connect.Protocol.OperationCall)">
+            <summary>本体が発行した実行 ID で一度の処理を依頼します。要求 ID とは独立です。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunStatus">
+            <summary>指定した実行の現在状態を照会します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunStatus.#ctor(System.Guid)">
+            <summary>指定した実行の現在状態を照会します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunSnapshot">
+            <summary>受付時または照会時の状態。進捗不明なら Percent は null です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunSnapshot.#ctor(System.Guid,DesktopGadget.Connect.Protocol.RunState,System.Nullable{System.Int32},System.Boolean,System.Boolean,System.Boolean)">
+            <summary>受付時または照会時の状態。進捗不明なら Percent は null です。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.RunSnapshot.StageId">
+            <summary>判明している作業段階の識別子。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.RunSnapshot.Count">
+            <summary>実測した処理件数。件数を公表しない場合は省略します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ProgressCount">
+            <summary>同一段階での処理済み件数と総件数。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProgressCount.#ctor(System.Int64,System.Int64)">
+            <summary>同一段階での処理済み件数と総件数。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunResult">
+            <summary>確定結果を再照会します。未完了・記録なし・期限切れは拒否理由で区別します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunResult.#ctor(System.Guid)">
+            <summary>確定結果を再照会します。未完了・記録なし・期限切れは拒否理由で区別します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.FinalResult">
+            <summary>確定結果と最終報告番号。成果物や業務データを格納する欄はありません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.FinalResult.#ctor(System.Guid,System.Int64,DesktopGadget.Connect.Protocol.Outcome,System.Nullable{DesktopGadget.Connect.Protocol.ReasonCode})">
+            <summary>確定結果と最終報告番号。成果物や業務データを格納する欄はありません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunCancel">
+            <summary>指定した実行の協調中止を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunCancel.#ctor(System.Guid)">
+            <summary>指定した実行の協調中止を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunPause">
+            <summary>実行中の処理の一時停止を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunPause.#ctor(System.Guid)">
+            <summary>実行中の処理の一時停止を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunResume">
+            <summary>同じ実行の再開を依頼します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunResume.#ctor(System.Guid)">
+            <summary>同じ実行の再開を依頼します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ViewOpen">
+            <summary>アプリ内で登録した画面だけを表示します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ViewOpen.#ctor(System.String)">
+            <summary>アプリ内で登録した画面だけを表示します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunReceipt">
+            <summary>最終報告が本体に記録されたか確認します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunReceipt.#ctor(System.Guid,System.Int64)">
+            <summary>最終報告が本体に記録されたか確認します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ReceiptStatus">
+            <summary>最終報告の記録有無。未確認でも再実行しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ReceiptStatus.#ctor(System.Boolean)">
+            <summary>最終報告の記録有無。未確認でも再実行しません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunStarted">
+            <summary>業務の実開始。報告番号は実行ごとに1以上で単調に増やします。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunStarted.#ctor(System.Guid,System.Int64)">
+            <summary>業務の実開始。報告番号は実行ごとに1以上で単調に増やします。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunProgress">
+            <summary>進捗と現在の段階。100%でも完了報告を別に送ります。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunProgress.#ctor(System.Guid,System.Int64,DesktopGadget.Connect.Protocol.RunState,System.Nullable{System.Int32},System.String)">
+            <summary>進捗と現在の段階。100%でも完了報告を別に送ります。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.RunProgress.Count">
+            <summary>実測した処理件数。件数を公表しない場合は省略します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.RunFinished">
+            <summary>実行の最終報告。再照会時と同じ確定結果を使います。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.RunFinished.#ctor(DesktopGadget.Connect.Protocol.FinalResult)">
+            <summary>実行の最終報告。再照会時と同じ確定結果を使います。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.Protocol.ProtocolMessage">
+            <summary>
+            接続確立後の一通のメッセージ。認証済みの相手やプロフィールは接続側で管理します。
+            型と形式の確認に加え、受信側で権限、再送、実行状態を必ず検査してください。
+            </summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ProtocolMessage.Version">
+            <summary>試作中の通信版。操作定義や製品の版とは独立です。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.Protocol.ProtocolMessage.MaxBytes">
+            <summary>本文を含む一通の UTF-8 バイト上限。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.ConnectionId">
+            <summary>再接続時に変更する接続 ID。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.Direction">
+            <summary>このメッセージの送信方向。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.Kind">
+            <summary>要求、通常応答、拒否応答、報告の区分。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.RequestId">
+            <summary>要求と応答で共通の ID。報告のみ null です。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.Definition">
+            <summary>対応する要求または報告の定義。</summary>
+        </member>
+        <member name="P:DesktopGadget.Connect.Protocol.ProtocolMessage.Body">
+            <summary>登録された具体型の本文。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.Request``1(System.Guid,DesktopGadget.Connect.Protocol.Direction,DesktopGadget.Connect.Protocol.IRequest{``0},System.Nullable{System.Guid})">
+            <summary>新しい要求を作ります。要求 ID は省略時に自動発行します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.Report(System.Guid,DesktopGadget.Connect.Protocol.Direction,DesktopGadget.Connect.Protocol.IReport)">
+            <summary>応答を待たない報告を作ります。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.Reply(DesktopGadget.Connect.Protocol.IResponse)">
+            <summary>受信した要求に対応する応答を逆方向に作ります。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.MatchesResponse(DesktopGadget.Connect.Protocol.ProtocolMessage)">
+            <summary>未完了の要求と受信した応答の対応を検査します。待機の消費や重複排除は行いません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.Encode">
+            <summary>一通を UTF-8 JSON に変換します。上限超過時は送信せず例外を返します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.Protocol.ProtocolMessage.TryDecode(System.ReadOnlySpan{System.Byte},System.Guid,DesktopGadget.Connect.Protocol.Direction,DesktopGadget.Connect.Protocol.ProtocolMessage@)">
+            <summary>
+            受信する接続と方向を指定して一通を検査します。形式不正時は false を返します。
+            通信路の認証と完全性の確認は呼出し側で行ってください。
+            </summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.HealthPhase">
+            <summary>接続ごとの応答確認の段階。業務の成否を示しません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthPhase.Normal">
+            <summary>異常を検出していません。未対応の項目は確認できません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthPhase.Checking">
+            <summary>新たな業務依頼を保留して応答を確認しています。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthPhase.AwaitingConfirmation">
+            <summary>本体側で再確認または利用者の切り離し判断を待っています。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthPhase.Closed">
+            <summary>通信が終了しました。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.HealthIssue">
+            <summary>応答を確認できなかった対象。停止原因を断定しません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthIssue.Suspected">
+            <summary>通常要求の時間切れや相手からの異常報告。再確認前です。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthIssue.Transport">
+            <summary>通信路の生存確認に応答がありません。</summary>
+        </member>
+        <member name="F:DesktopGadget.Connect.HealthIssue.Responsiveness">
+            <summary>画面や受付処理の新しい応答を確認できません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.PeerHealth">
+            <summary>
+            一つの接続の確認結果。時刻は自分側で記録します。担当処理の確認に未対応の場合は
+            Responsiveness が null です。終了時の UnconfirmedRequests は到達の可能性がある
+            直近の期限切れ・取消しと残っていた待機の要求 ID です。監視要求を含みません。
+            </summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.PeerHealth.#ctor(System.Guid,DesktopGadget.Connect.HealthPhase,System.Nullable{DesktopGadget.Connect.HealthIssue},System.Nullable{System.Guid},System.Int32,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},DesktopGadget.Connect.Protocol.StateSample,DesktopGadget.Connect.Protocol.RunSnapshot,System.Nullable{System.DateTimeOffset},System.Collections.Immutable.ImmutableArray{System.Guid})">
+            <summary>
+            一つの接続の確認結果。時刻は自分側で記録します。担当処理の確認に未対応の場合は
+            Responsiveness が null です。終了時の UnconfirmedRequests は到達の可能性がある
+            直近の期限切れ・取消しと残っていた待機の要求 ID です。監視要求を含みません。
+            </summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.TicketSettings">
+            <summary>署名に含めるプロフィール、端末の証明書指紋と承認候補。秘密鍵は含めません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.TicketSettings.#ctor(System.String,System.Guid,System.String,System.String,System.String,System.String,System.String,System.DateTimeOffset,System.Collections.Immutable.ImmutableArray{System.String})">
+            <summary>署名に含めるプロフィール、端末の証明書指紋と承認候補。秘密鍵は含めません。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.RegistrationTicket">
+            <summary>署名済み配布版と一つのプロフィールに限定した本体用登録票。実行権限は付与しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.RegistrationTicket.#ctor(System.Byte[],System.String)">
+            <summary>署名済み配布版と一つのプロフィールに限定した本体用登録票。実行権限は付与しません。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.RegistrationTicket.PrepareAsync(DesktopGadget.Connect.Identity.AppDefinition,System.Byte[],System.Byte[],System.String,System.String,System.String,DesktopGadget.Connect.TicketSettings,System.Threading.CancellationToken)">
+            <summary>アプリと DLL を検証し、登録票署名用の本文を生成します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.RegistrationTicket.SigningBytes(System.Byte[])">
+            <summary>状態照会専用の旧形式と区別する署名対象です。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.RegistrationTicket.Encode">
+            <summary>本体が読み取る登録票を生成します。</summary>
+        </member>
+        <member name="T:DesktopGadget.Connect.ResponsivenessProbe">
+            <summary>
+            画面や受付処理の実際の同期コンテキストに確認を一つだけ投稿します。
+            同じ担当処理には接続をまたいで同じインスタンスを使用してください。
+            </summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ResponsivenessProbe.#ctor(System.Threading.SynchronizationContext)">
+            <summary>UI スレッド等で取得した、対象の処理系に投稿するコンテキストを指定します。</summary>
+        </member>
+        <member name="M:DesktopGadget.Connect.ResponsivenessProbe.ObserveAsync(DesktopGadget.Connect.Protocol.StateGet,System.Threading.CancellationToken)">
+            <summary>
+            許可済みの応答確認項目を照会します。要求の取消しは投稿を増やしません。
+            Ready は担当処理の応答のみを示します。業務の受付可否は別に確認します。
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DesktopGadget.Connect" HintPath="../Tool/DesktopGadget.Connect.dll" />
+    <Reference Include="DesktopGadget.Connect.Testing" HintPath="../Tool/DesktopGadget.Connect.Testing.dll" />
+  </ItemGroup>
+</Project>

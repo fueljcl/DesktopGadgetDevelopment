@@ -1,12 +1,12 @@
 # Network metrics and programme listings in DesktopGadget 2.7.0
 
-[日本語](../ja/preview-2.7.md) · [Creator Kit 2.1.0 reference](reference.md) · [Contents](../../README.md)
+[日本語](../ja/preview-2.7.md) · [Creator Kit 4.0.0 reference](reference.md) · [Contents](../../README.md)
 
 DesktopGadget 2.7.0 displays network transfer rates and utilization. It also organizes saved programme data by channel and broadcast day.
 
 ## What this means for your add-on
 
-The current Creator Kit is 2.1.0. DesktopGadget 2.7.0 keeps the version 1 add-on formats and the C# entry point `public static string Run(string input)`. These features require no changes to existing add-ons.
+The current Creator Kit is 4.0.0. DesktopGadget 2.7.0 keeps the version 1 add-on formats and the C# entry point `public static string Run(string input)`. These features require no changes to existing add-ons.
 
 The six fields below are display choices for the app's meters and graphs. Putting a field name in your JSON does not give your add-on access to the app's measurements. Plug-in permissions stay the same. File and HTTPS resources still require [a resource declaration and user approval](reference.md).
 
