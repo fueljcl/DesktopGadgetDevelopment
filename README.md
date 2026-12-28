@@ -13,9 +13,13 @@ Build the counting app with the .NET 10 SDK on Windows 11 x64 and connect it to 
 
 ### 改訂2 / Revision 2
 
-自作アプリ向けの製品用ひな形と許可証の申請資料を作る `request` を追加しました。まず [ConnectLabで試験](docs/ja/connect.md) し、次に [製品用ひな形](Connect/Creator/Program.cs) を使います。公式サイト版4.0.1での受け入れを予定しています。現時点では申請の一般受付は開始していません。既存の3アプリのDLLは交換しないでください。
+公式サイト配布版 **4.0.1** で、審査済みの自作アプリを登録できます。開発には **Creator Kit 4.0.0 改訂2** を使います。[ひな形で試験](docs/ja/connect.md)してから、[作者登録・申請・許可証の保存](docs/ja/connect.md#apply)へ進んでください。個人IDでコンパニオン申請用の作者登録ができます。作品の出品・販売には別の手続きが必要です。既存の公式3アプリのDLLは交換しないでください。
 
-This revision adds a production template and the `request` command for preparing an application for review. Start with [ConnectLab](docs/en/connect.md), then try the [production template](Connect/Creator/Program.cs). Support is planned for the 4.0.1 website edition. Public submissions are not open yet. Do not replace the DLL in existing apps.
+The **4.0.1 website edition** accepts reviewed companion apps built with **Creator Kit 4.0.0 revision 2**. [Test your app](docs/en/connect.md), then [register as a creator, submit and save the permit](docs/en/connect.md#apply). You can use your Personal ID to register for companion app submissions. Listing or selling other works requires separate approval. Keep the DLL shipped with each existing official companion.
+
+改訂2の署名済みZIPは4.0.1公開前の資料を含みます。受付状況と申請手順は、このリポジトリの最新版を参照してください。ZIPを検証するときは、ダウンロードしたZIPと同じ版の別添署名を使います。
+
+The signed revision 2 ZIP includes instructions written before 4.0.1 shipped. Use the current guides in this repository for availability and submission steps. Verify the original ZIP with its matching detached signature.
 
 ## ダウンロード / Download
 

@@ -25,7 +25,7 @@ Share the add-on ZIP and your author public key. Communicate the key's SHA-256 f
 
 ## List your work on Marketplace
 
-Once Marketplace opens creator registration, you can register with a personal ID and submit your work.
+You can [submit a companion app](connect.md#apply) using your Personal ID in the 4.0.1 website edition. The separate steps below cover listing works on Marketplace.
 
 1. Sign in with your personal ID. If you do not have one yet, create one in the app first.
 2. In the management window, open **For creators** and choose **Register as a creator and submit**. Review the registration details and register as a creator.

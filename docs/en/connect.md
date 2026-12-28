@@ -59,7 +59,16 @@ After reconnecting, query the same ExecutionId instead of replaying RunStart. Ev
 
 ## 3. Production template and review request (revision 2)
 
-This prepares for the planned 4.0.1 website edition. DesktopGadget 4.0.0 cannot register custom apps. Public submissions are not open yet. Never replace the DLL in an existing official app.
+Use Creator Kit 4.0.0 revision 2 to build and test your app. The 4.0.1 website edition accepts the reviewed build. The 4.0.0 app and the Store edition cannot register custom companions.
+
+<a id="apply"></a>
+### Get your author GUID and key
+
+1. Sign in with your Personal ID in the website edition. Open **For creators → Register as a creator and submit** and check the account. This registration lets you submit companion apps for review. Listing or selling other works requires separate approval. If registration fails, keep your key and ID. Send the screen name and error message to [support](https://desktopgadget.org/en/support/).
+2. Open **Manage Creator keys**. Prepare the author key, save and verify a separate backup, then select **Register or confirm the public key**. Keep your Personal ID sign-in key separate from your author signing key.
+3. Open **Companion app submissions** and copy **Author GUID for Creator Kit** into `$author` below. A Personal ID or a random GUID will not work. If you tested with another GUID, extract a fresh copy into a new folder and issue a new AppID under the registered GUID.
+
+### Build your release
 
 The [character counter](../../Connect/Creator/Program.cs) works offline. Its text and result stay in the app. Once registration is supported, launch it manually after registration, approve the operation in the host and confirm each run in the app. Automatic launch is excluded.
 
@@ -84,3 +93,17 @@ if ($LASTEXITCODE) { throw 'Request failed' }
 Use [build.json](../../Connect/Creator/build.json) for a single win-x64 EXE (ASCII letters, digits, dots, underscores and hyphens, up to 68 characters including extension), the adjacent runtime DLL and one read-only operation with a custom. prefix. Text inputs need fixed choices. Numbers need both bounds. Pause/resume, writes and external transfers are excluded. Bump the version and sign again after changes.
 
 request.json contains only signed issuance and release records. It grants no access. The issuer must independently check author identity and public keys, review the EXE, DLL and operation, and sign Connect/permit.json. Never submit private keys, passwords, author history or local pairing data.
+
+### Submit the build and ship it
+
+1. Choose **New submission**, select `request.json` and the signed build's EXE (up to 256 MiB), check the version and submit. Up to three submissions may be uploading, awaiting review or awaiting issuance at a time.
+2. Choose **Refresh status**. For an interrupted upload choose **Resume with the same EXE**. If the reviewer returns your submission, check the reason. Increment the version, sign again and resubmit if the EXE changed.
+3. When the permit has been issued, choose **Save permit**. Approval alone is not enough. Ship these three files together.
+
+```text
+ReadingSample.exe
+DesktopGadget.Connect.dll
+Connect/permit.json
+```
+
+4. Test the distribution in a clean folder. In Connect, open **Manage apps**, select the EXE, review the details and register it. Start the companion manually. Review each operation and test both declining and accepting the prompt in the companion. Exclude submission JSON, keys, issuance history and local settings from the distribution.

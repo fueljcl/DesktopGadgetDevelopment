@@ -161,8 +161,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5645,
-      "sha256": "56A9C6472083B931A0ACCBDE8D66D1272B98740D39ED4985DD810A849234D754"
+      "bytes": 6282,
+      "sha256": "7FD6D0C790974AF3952B93E270F4E153ABE56A5E2408157F750DBB60C64A02A5"
     },
     {
       "path": "Verify-CreatorKit.ps1",
@@ -181,8 +181,8 @@
     },
     {
       "path": "docs/en/connect.md",
-      "bytes": 7538,
-      "sha256": "B9B21173EC229E354EA3A9F642AB8E1CECE898EAE535182A4E38F858F015F3A3"
+      "bytes": 9503,
+      "sha256": "10F9D6E4B4762C364728B1336E2CE3F1D76230862A6413AF32F1A5178B18E49B"
     },
     {
       "path": "docs/en/data-handling-en.md",
@@ -191,8 +191,8 @@
     },
     {
       "path": "docs/en/getting-started.md",
-      "bytes": 3187,
-      "sha256": "18E6C4D50EB786E4050C13E893C219058A80FCD10A26FC7E712CCA062E0D0023"
+      "bytes": 3249,
+      "sha256": "E72E3C045F4EF224893161677BC643A6897D25120468D0CD8D7F41DC948E1FE4"
     },
     {
       "path": "docs/en/preview-2.7.md",
@@ -236,8 +236,8 @@
     },
     {
       "path": "docs/ja/connect.md",
-      "bytes": 8545,
-      "sha256": "449B46CF505572D455C0A28B335BF050415E5A0ADB643646115F61564D9A43D6"
+      "bytes": 10971,
+      "sha256": "C274E554A77A2A774AD3B6F93548E9E2ABB0364C1188EEA465D46FFD42ABB034"
     },
     {
       "path": "docs/ja/data-handling-ja.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "docs/ja/getting-started.md",
-      "bytes": 4798,
-      "sha256": "03F592D737609A5C755495762F8F2E02C99DCA56276277AA37176BB25F36D704"
+      "bytes": 4946,
+      "sha256": "EB68136099B6EF6B3F83DF9EB321C736399251B15656EB8BFA081DC354011A7B"
     },
     {
       "path": "docs/ja/preview-2.7.md",
@@ -271,8 +271,8 @@
     },
     {
       "path": "docs/ja/user-guide.md",
-      "bytes": 1110,
-      "sha256": "4FD5926803A19F77B3AC5319DA211A5074D4E9323E19653947CDF1136F2B6B44"
+      "bytes": 1122,
+      "sha256": "91BB91B85F55C41F49A9217AF51A78837786F9DBD93C2A3F14FCCDFA1A43B2C0"
     },
     {
       "path": "docs/ja/verify.md",
