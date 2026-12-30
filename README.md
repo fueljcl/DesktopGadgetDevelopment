@@ -1,4 +1,12 @@
-# DesktopGadget 4.0.0 Creator Kit · 改訂2 / Revision 2
+# DesktopGadget 開発者向けダウンロード / Developer downloads
+
+**[コンパニオンSDK 4.1.0を入手する / Download Companion SDK 4.1.0](CompanionSDK.md)**
+
+公式サイト配布版 4.1.0 向けの製品用連携DLL、AppID発行・署名・申請ツール、サンプルを収録しました。既存アプリは配布元のDLLをお使いください。ガジェット制作と ConnectLab は以下の Creator Kit をお使いください。
+
+For companion apps, use the 4.1.0 SDK with the website edition. It includes the runtime DLL, authoring tools and sample. Keep the original DLL with existing apps. For gadget development and ConnectLab, use Creator Kit below.
+
+## DesktopGadget 4.0.0 Creator Kit · 改訂2 / Revision 2
 
 Windows 11 x64 の DesktopGadget 4.0.0 向けの制作キットです。作品のデータ形式は第1版です。
 This Creator Kit targets DesktopGadget 4.0.0 on Windows 11 x64. It uses version-1 add-on formats.
