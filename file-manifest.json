@@ -161,8 +161,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6282,
-      "sha256": "7FD6D0C790974AF3952B93E270F4E153ABE56A5E2408157F750DBB60C64A02A5"
+      "bytes": 8015,
+      "sha256": "36FE93CB55B6FF75992171BF8452F33E48E6009815FD8E516F4C02B29282A558"
     },
     {
       "path": "Verify-CreatorKit.ps1",

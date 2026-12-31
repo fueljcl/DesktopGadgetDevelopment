@@ -6,6 +6,23 @@ $root = Split-Path -Parent $PSScriptRoot
 $guide = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'CompanionSDK.md')
 $readme = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'README.md')
 
+# The repository and the signed ZIP can contain different revisions of a guide.
+# Check the working copy only against its own inventory.
+$inventory = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'file-manifest.json') | ConvertFrom-Json
+$paths = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach ($entry in $inventory.files) {
+    $relative = [string]$entry.path
+    if (!$relative -or $relative -match '(^/|:|\\|(^|/)\.\.?(/|$))' -or !$paths.Add($relative)) {
+        throw "Invalid or duplicate repository entry: $relative"
+    }
+    $file = Get-Item -LiteralPath (Join-Path $root $relative)
+    if ($file.Length -ne $entry.bytes -or (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash -cne $entry.sha256) {
+        throw "Repository inventory mismatch: $relative"
+    }
+}
+if (!$paths.Contains('README.md')) { throw 'Repository inventory missing README.md' }
+"PASS: $($paths.Count) repository inventory entries."
+
 function Assert-GuideText([string]$source, [string]$expected) {
     if (-not $source.Contains($expected)) { throw "Missing reference: $expected" }
 }
@@ -59,6 +76,9 @@ foreach ($lang in 'ja', 'en') {
     Assert-GuideText $readme "CompanionSDK.md#$lang"
     Assert-GuideText $intro "CompanionSDK.md#$lang"
     Assert-GuideText $guide ('<a id="' + $lang + '">')
+    $steps = if ($lang -eq 'ja') { 'アプリ登録', '承認して登録', '開き直します', '接続中', '再実行の前に' }
+             else { 'Register app', 'Approve and register', 'reopen it', 'Connected', 'before trying again' }
+    foreach ($step in $steps) { Assert-GuideText $intro $step }
 }
 
 $blocks = [regex]::Matches($guide, '(?ms)^```powershell\r?\n(.*?)^```')

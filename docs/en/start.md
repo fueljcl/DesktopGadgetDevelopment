@@ -8,8 +8,9 @@ To add production support to your own app, use the [Companion SDK 4.1.0 walkthro
 ## Use an existing companion
 
 1. Install the [website edition of DesktopGadget](https://desktopgadget.org/en/download/#companion) and get a supported release of the companion from its publisher. The Microsoft Store edition lacks Connect.
-2. In [Connect](https://desktopgadget.org/en/start/#connect), open **Manage apps** and select the companion’s EXE for registration. Check the name and version, then register it.
-3. Start the companion. In Connect, review the actions you want to use. Even a listed app needs permission for individual actions. Read any confirmation prompt in the companion before proceeding.
+2. Extract the entire ZIP into the folder where you plan to keep the app. In [Connect](https://desktopgadget.org/en/start/#connect), choose **Manage apps** → **Register app** and select the companion’s EXE. Review the publisher, location and actions before selecting **Approve and register**. Registration alone starts no work.
+3. Open the companion. If it’s already running, finish your work and reopen it. In **Manage apps**, check that it shows **Connected** and review the available actions.
+4. Give permission for each action you want to run. If the companion asks you to confirm, check what will change before you agree. If the connection drops, check the companion’s log and results before trying again.
 
 **When the registered app lists the action you want, setup is complete.** You can skip the developer downloads, author keys and issuing tools.
 

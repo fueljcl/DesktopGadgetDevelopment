@@ -76,8 +76,8 @@ Use this kit for gadget development and ConnectLab on Windows 11 x64. It uses ve
 
 The [4.0 integration guide](docs/en/connect.md) and archived instructions describe earlier releases. The website edition added registration of reviewed apps in 4.0.1. For 4.1.0, use the [Companion SDK walkthrough](CompanionSDK.md#en).
 
-Creator KitはダウンロードしたZIP内の `file-manifest.json` と別添署名で検証します。リポジトリ直下の同名ファイルは[以前の資料一式](https://github.com/fueljcl/DesktopGadgetDevelopment/tree/3df9e1305033c561be223360ee3d41f8c3e4f14c)の記録です。
+Creator KitはダウンロードしたZIP内の `file-manifest.json` と別添署名で検証します。リポジトリ直下の[ファイル一覧](file-manifest.json)は、ここで閲覧できる手順とキットのファイルを照合するためのものです。説明書は配布後も更新しています。[以前の一覧](https://github.com/fueljcl/DesktopGadgetDevelopment/blob/3df9e1305033c561be223360ee3d41f8c3e4f14c/file-manifest.json)も参照できます。
 
-Verify Creator Kit with the inventory **inside the ZIP** and its detached signature. The root `file-manifest.json` records an [earlier repository snapshot](https://github.com/fueljcl/DesktopGadgetDevelopment/tree/3df9e1305033c561be223360ee3d41f8c3e4f14c). It predates this README and Companion SDK.
+Verify Creator Kit with the inventory **inside the ZIP** and its detached signature. The [repository inventory](file-manifest.json) checks the listed files here, including guides updated since release. The [earlier inventory](https://github.com/fueljcl/DesktopGadgetDevelopment/blob/3df9e1305033c561be223360ee3d41f8c3e4f14c/file-manifest.json) remains available.
 
 [資料の整合性チェック / Check the guides](checks/Test-DeveloperGuides.ps1) · PowerShell 7.4+ · `pwsh -NoProfile -File ./checks/Test-DeveloperGuides.ps1`
